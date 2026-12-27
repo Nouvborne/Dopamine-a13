@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-latest
     timeout-minutes: 75
 
     steps:
@@ -23,8 +23,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Show toolchain
+      - name: Select newest Xcode
         run: |
+          ls -d /Applications/Xcode*.app | sort
+          latest=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          sudo xcode-select -s "${latest}/Contents/Developer"
           xcodebuild -version
           xcodebuild -showsdks | grep -Ei 'iphoneos|iOS'
 
